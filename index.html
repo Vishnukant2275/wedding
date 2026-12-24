@@ -107,6 +107,9 @@
     </style>
   </head>
   <body>
+    <!-- 🎵 MUSIC - ADDED BACK -->
+    <audio id="bgMusic" src="music.mp3" loop preload="auto"></audio>
+
     <!-- 🌸 FLOWER SHOWER LAYER -->
     <div id="flower-container"></div>
 
@@ -160,7 +163,6 @@
           </div>
         </div>
 
-
         <a class="rsvp-btn" href="https://wa.me/+918519063461?text=Hi%2C%20I%20will%20attend%20Vishnu%20%26%20Simran%20wedding" target="_blank">💬 Contact us on WhatsApp</a>
         <div class="music-note">With love & blessings from both families ✨</div>
       </div>
@@ -178,6 +180,19 @@
         document.getElementById("seconds").textContent = String(Math.floor((diff%(1000*60))/1000)).padStart(2,"0");
       }
       setInterval(updateTimer,1000); updateTimer();
+
+      // ===== 🎵 MUSIC LOGIC =====
+      const bgMusic = document.getElementById("bgMusic");
+      const muteBtn = document.getElementById("muteBtn");
+      let isMuted = true;
+      muteBtn.addEventListener("click", function(e){
+        e.stopPropagation();
+        if(isMuted){
+          bgMusic.play(); muteBtn.textContent = "🔊"; isMuted = false;
+        } else {
+          bgMusic.pause(); muteBtn.textContent = "🔇"; isMuted = true;
+        }
+      });
 
       // ===== 🌸 FLOWER SHOWER =====
       const container = document.getElementById("flower-container");
@@ -215,6 +230,8 @@
       document.getElementById("envelopeOverlay").addEventListener("click", function(){
         this.classList.add("hidden");
         document.getElementById("invitation").classList.add("opened");
+        // MUSIC START ON OPEN
+        bgMusic.play().then(()=>{ muteBtn.textContent = "🔊"; isMuted = false; }).catch(()=>{});
         // BIG BURST - 80 flowers at once
         for(let i=0;i<80;i++){ setTimeout(createFlower, i*30); }
         startShower(350);
