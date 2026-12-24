@@ -2,1070 +2,233 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
-    />
-    <title>Wedding Invitation · Animated Envelope</title>
-    <!-- Google Fonts for elegant typography -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Vishnu ❤️ Simran - Wedding Invitation</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Quicksand:wght@300;400;500;600&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Quicksand:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet" />
     <style>
-      /* RESET & BASE */
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-
+      * { margin: 0; padding: 0; box-sizing: border-box; }
       body {
         font-family: "Quicksand", sans-serif;
-        background: #f9f2e7;
-        color: #3e2c1b;
-        line-height: 1.5;
-        min-height: 100vh;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        padding: 16px;
-        transition: background 0.8s ease;
-        overflow-x: hidden;
+        background: linear-gradient(180deg, #fff8e7 0%, #f9f2e7 40%, #ffeeda 100%);
+        color: #3e2c1b; line-height: 1.5; min-height: 100vh;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        padding: 16px; overflow-x: hidden; position: relative;
       }
+      /* ===== FLOWER SHOWER CONTAINER ===== */
+      #flower-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999; overflow: hidden; }
+      .flower { position: absolute; top: -40px; font-size: 22px; animation: fall linear forwards; opacity: 0.95; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.15)); }
+      .petal { position: absolute; top: -30px; width: 18px; height: 22px; border-radius: 80% 0 80% 0; animation: fall linear forwards; opacity: 0.9; }
+      @keyframes fall {
+        0% { transform: translateY(-10vh) rotate(0deg) translateX(0); opacity: 1; }
+        100% { transform: translateY(110vh) rotate(720deg) translateX(60px); opacity: 0.6; }
+      }
+      @keyframes sway { 0%,100%{ transform: translateX(0) rotate(-10deg);} 50%{ transform: translateX(25px) rotate(15deg);} }
 
-      /* MAIN INVITATION CARD */
+      /* INVITATION CARD - MORE PREMIUM */
       .invitation {
-        max-width: 600px;
-        width: 100%;
-        background: rgba(255, 250, 240, 0.8);
-        backdrop-filter: blur(4px);
-        border-radius: 36px;
-        box-shadow:
-          0 20px 40px rgba(0, 0, 0, 0.08),
-          0 6px 12px rgba(0, 0, 0, 0.05);
-        padding: 28px 20px 36px;
-        border: 1px solid rgba(212, 175, 55, 0.2);
-        transition: all 0.6s ease;
-        position: relative;
-        overflow: hidden;
+        max-width: 600px; width: 100%;
+        background: linear-gradient(145deg, #fffdf8 0%, #fff6e8 50%, #fffaf0 100%);
+        backdrop-filter: blur(6px); border-radius: 36px;
+        box-shadow: 0 25px 50px rgba(180,140,60,0.18), 0 8px 20px rgba(0,0,0,0.08), inset 0 0 0 1px rgba(212,175,55,0.35);
+        padding: 28px 20px 36px; position: relative; overflow: hidden;
       }
+      .invitation::before {
+        content: ""; position: absolute; top: 0; left: -80%; width: 60%; height: 100%;
+        background: linear-gradient(105deg, transparent, rgba(255,215,130,0.25), transparent);
+        transform: skewX(-20deg); animation: shine 3.5s infinite; pointer-events: none;
+      }
+      @keyframes shine { 0%{left:-80%} 60%,100%{left:130%} }
+      .invitation::after {
+        content: "✦ ❁ ✦"; position: absolute; top: 10px; right: 16px; font-size: 18px; color: #d4af37; opacity: 0.6; letter-spacing: 4px;
+      }
+      .invitation-content { opacity: 0; transform: translateY(20px); transition: opacity 0.9s ease 0.2s, transform 0.9s ease 0.2s; pointer-events: none; }
+      .invitation.opened .invitation-content { opacity: 1; transform: translateY(0); pointer-events: auto; }
 
-      /* Hidden initially, shown after opening envelope */
-      .invitation-content {
-        opacity: 0;
-        transform: translateY(20px);
-        transition:
-          opacity 0.9s ease 0.2s,
-          transform 0.9s ease 0.2s;
-        pointer-events: none;
-      }
-
-      .invitation.opened .invitation-content {
-        opacity: 1;
-        transform: translateY(0);
-        pointer-events: auto;
-      }
-
-      /* ENVELOPE OVERLAY (tap to open) */
-      .envelope-overlay {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        background: #f9f2e7;
-        z-index: 1000;
-        transition:
-          opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1),
-          visibility 0.9s;
-        cursor: pointer;
-      }
-
-      .envelope-overlay.hidden {
-        opacity: 0;
-        visibility: hidden;
-        pointer-events: none;
-      }
-
-      .envelope {
-        position: relative;
-        width: 260px;
-        height: 180px;
-        background: #f7e9d7;
-        border-radius: 0 0 20px 20px;
-        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
-        margin-bottom: 30px;
-        transition: transform 0.3s ease;
-        animation: float 3s infinite ease-in-out;
-      }
-
-      .envelope::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 0;
-        height: 0;
-        border-left: 130px solid transparent;
-        border-right: 130px solid transparent;
-        border-top: 90px solid #e7d3bc;
-        border-radius: 20px 20px 0 0;
-        filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.05));
-      }
-
-      .envelope::after {
-        content: "";
-        position: absolute;
-        top: 10px;
-        left: 20px;
-        width: 220px;
-        height: 140px;
-        background: #fcf5ec;
-        border-radius: 12px;
-        box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.2);
-      }
-
-      /* GANESH IMAGE ON ENVELOPE */
-      .envelope-ganesh {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        width: 90px;
-        height: 90px;
-        opacity: 0.25;
-        pointer-events: none;
-        z-index: 1;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-
-      .envelope-ganesh img {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
-      }
-
-      .tap-text {
-        font-family: "Playfair Display", serif;
-        font-size: 1.5rem;
-        color: #8b6b4b;
-        letter-spacing: 2px;
-        text-align: center;
-        animation: pulse 2s infinite;
-        border-top: 1px solid rgba(212, 175, 55, 0.4);
-        padding-top: 18px;
-        width: 80%;
-      }
-
-      .tap-sub {
-        font-family: "Quicksand", sans-serif;
-        font-size: 0.9rem;
-        color: #b2957a;
-        letter-spacing: 3px;
-        text-transform: uppercase;
-        margin-top: 6px;
-        font-weight: 300;
-      }
-
-      @keyframes float {
-        0% {
-          transform: translateY(0px);
-        }
-        50% {
-          transform: translateY(-10px);
-        }
-        100% {
-          transform: translateY(0px);
-        }
-      }
-
-      @keyframes pulse {
-        0% {
-          opacity: 0.7;
-        }
-        50% {
-          opacity: 1;
-        }
-        100% {
-          opacity: 0.7;
-        }
-      }
+      /* ENVELOPE */
+      .envelope-overlay { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: linear-gradient(180deg,#fff8e7,#f9e8c8); z-index: 1000; transition: opacity 0.9s, visibility 0.9s; cursor: pointer; }
+      .envelope-overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+      .envelope { position: relative; width: 280px; height: 195px; background: linear-gradient(135deg,#f7e9d7,#fdeecb); border-radius: 0 0 22px 22px; box-shadow: 0 20px 35px rgba(180,140,60,0.25), 0 0 0 2px #d4af37; margin-bottom: 30px; animation: float 3s infinite ease-in-out; }
+      .envelope::before { content: ""; position: absolute; top: 0; left: 0; border-left: 140px solid transparent; border-right: 140px solid transparent; border-top: 95px solid #e7d3bc; border-radius: 20px 20px 0 0; }
+      .envelope::after { content: ""; position: absolute; top: 12px; left: 22px; width: 236px; height: 150px; background: #fcf5ec; border-radius: 12px; box-shadow: inset 0 0 0 1px rgba(212,175,55,0.3); }
+      .envelope-ganesh { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 95px; height: 95px; opacity: 0.3; z-index: 1; }
+      .envelope-ganesh img { width: 100%; height: 100%; object-fit: contain; }
+      .tap-text { font-family: "Playfair Display", serif; font-size: 1.6rem; color: #8b6b4b; letter-spacing: 2px; text-align: center; animation: pulse 2s infinite; border-top: 1px solid rgba(212,175,55,0.4); padding-top: 18px; width: 80%; }
+      .tap-sub { font-size: 0.9rem; color: #b2957a; letter-spacing: 3px; text-transform: uppercase; margin-top: 6px; font-weight: 300; }
+      @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+      @keyframes pulse { 0%,100%{opacity:0.7} 50%{opacity:1} }
 
       /* TYPOGRAPHY */
-      h1,
-      h2,
-      h3 {
-        font-family: "Playfair Display", serif;
-        font-weight: 600;
-        color: #3e2c1b;
-      }
+      h1,h2,h3 { font-family: "Playfair Display", serif; font-weight: 600; color: #3e2c1b; }
+      .shree-ganesh-top { display: flex; flex-direction: column; align-items: center; margin-bottom: 8px; padding: 8px 0 4px; }
+      .shree-ganesh-top .ganesh-icon { width: 78px; height: 78px; margin-bottom: 4px; filter: drop-shadow(0 4px 10px rgba(212,175,55,0.45)); }
+      .shree-ganesh-top .ganesh-icon img { width: 100%; height: 100%; object-fit: contain; }
+      .shree-ganesh-top .mantra { font-family: "Playfair Display", serif; font-size: 0.95rem; color: #b2957a; text-align: center; font-style: italic; }
+      .shree-ganesh-top .mantra span { display: block; font-size: 0.75rem; letter-spacing: 2px; color: #a5835e; margin-top: 2px; }
+      .couple-names { text-align: center; margin: 6px 0 8px; }
+      .couple-names .name { font-family: "Great Vibes", cursive; font-size: 3.2rem; font-weight: 400; display: block; line-height: 1.1; background: linear-gradient(180deg,#5a3a1a,#b8860b,#e6c25a); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: 0 2px 12px rgba(212,175,55,0.25); }
+      .couple-names .amp { font-family: "Playfair Display", serif; font-size: 1.8rem; color: #d4af37; font-style: italic; }
+      .wedding-date { text-align: center; font-size: 1rem; letter-spacing: 4px; text-transform: uppercase; color: #a5835e; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid rgba(212,175,55,0.35); }
+      .countdown-section { background: linear-gradient(135deg, rgba(255,242,210,0.9), rgba(247,235,220,0.6)); border-radius: 28px; padding: 18px 12px; margin-bottom: 24px; border: 1px solid rgba(212,175,55,0.3); }
+      .countdown-title { text-align: center; font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase; color: #b2957a; margin-bottom: 12px; }
+      .timer { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+      .timer-item { text-align: center; min-width: 64px; }
+      .timer-number { font-family: "Playfair Display", serif; font-size: 2rem; font-weight: 700; color: #3e2c1b; background: #fffaf2; padding: 6px 8px; border-radius: 16px; box-shadow: 0 4px 10px rgba(212,175,55,0.15); border: 1px solid rgba(212,175,55,0.3); min-width: 60px; }
+      .timer-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; color: #b2957a; margin-top: 4px; }
 
-      /* SHREE GANESH AT TOP OF CARD */
-      .shree-ganesh-top {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        margin-bottom: 8px;
-        padding: 8px 0 4px;
-        position: relative;
-      }
+      .events-grid { display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px; }
+      .event-card { background: #fffaf2; border-radius: 24px; padding: 18px 20px; display: flex; align-items: center; gap: 16px; border: 1px solid rgba(212,175,55,0.3); box-shadow: 0 8px 20px rgba(0,0,0,0.05); transition: all 0.35s ease; position: relative; overflow: hidden; }
+      .event-card:hover { border-color: #d4af37; box-shadow: 0 12px 26px rgba(212,175,55,0.18); transform: translateY(-2px); }
+      .event-content { flex: 1; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+      .event-info h3 { font-size: 1.2rem; margin-bottom: 4px; }
+      .event-info p { font-size: 0.9rem; color: #7a5e44; display: flex; align-items: center; gap: 6px; }
+      .event-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+      .event-image { flex-shrink: 0; width: 100px; height: 100px; border-radius: 18px; overflow: hidden; background: linear-gradient(135deg,#fffaf2,#fff2dd); border: 1px solid rgba(212,175,55,0.4); display: flex; align-items: center; justify-content: center; }
+      .event-image img { width: 100%; height: 100%; object-fit: contain; padding: 6px; }
+      .event-link { display: inline-flex; align-items: center; gap: 8px; background: #f0e6d8; color: #3e2c1b; text-decoration: none; padding: 10px 16px; border-radius: 40px; font-size: 0.9rem; font-weight: 500; border: 1px solid rgba(212,175,55,0.3); }
+      .reminder-btn { display: inline-flex; align-items: center; gap: 8px; background: #fff2dd; color: #8b6b4b; padding: 10px 16px; border-radius: 40px; font-size: 0.9rem; font-weight: 500; border: 1px solid rgba(212,175,55,0.4); cursor: pointer; font-family: "Quicksand", sans-serif; }
 
-      .shree-ganesh-top .ganesh-icon {
-        width: 70px;
-        height: 70px;
-        margin-bottom: 4px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-
-      .shree-ganesh-top .ganesh-icon img {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-        filter: drop-shadow(0 2px 6px rgba(212, 175, 55, 0.3));
-      }
-
-      .shree-ganesh-top .mantra {
-        font-family: "Playfair Display", serif;
-        font-size: 0.9rem;
-        color: #b2957a;
-        letter-spacing: 1px;
-        text-align: center;
-        font-style: italic;
-        margin-top: 2px;
-        line-height: 1.4;
-      }
-
-      .shree-ganesh-top .mantra span {
-        display: block;
-        font-size: 0.75rem;
-        letter-spacing: 2px;
-        color: #a5835e;
-        margin-top: 2px;
-      }
-
-      .couple-names {
-        text-align: center;
-        margin: 4px 0 8px;
-      }
-
-      .couple-names .name {
-        font-family: "Playfair Display", serif;
-        font-size: 2.4rem;
-        font-weight: 700;
-        display: block;
-        line-height: 1.2;
-        color: #3e2c1b;
-        letter-spacing: 1px;
-      }
-
-      .couple-names .amp {
-        font-family: "Playfair Display", serif;
-        font-size: 1.8rem;
-        color: #b2957a;
-        font-style: italic;
-        margin: 0 4px;
-      }
-
-      .wedding-date {
-        text-align: center;
-        font-size: 1rem;
-        letter-spacing: 3px;
-        text-transform: uppercase;
-        color: #a5835e;
-        margin-bottom: 24px;
-        font-weight: 400;
-        border-bottom: 1px solid rgba(212, 175, 55, 0.3);
-        padding-bottom: 16px;
-      }
-
-      /* COUNTDOWN TIMER */
-      .countdown-section {
-        background: rgba(247, 235, 220, 0.6);
-        border-radius: 28px;
-        padding: 18px 12px;
-        margin-bottom: 24px;
-        border: 1px solid rgba(212, 175, 55, 0.15);
-        backdrop-filter: blur(2px);
-      }
-
-      .countdown-title {
-        text-align: center;
-        font-size: 0.85rem;
-        letter-spacing: 2px;
-        text-transform: uppercase;
-        color: #b2957a;
-        margin-bottom: 12px;
-      }
-
-      .timer {
-        display: flex;
-        justify-content: center;
-        gap: 12px;
-        flex-wrap: wrap;
-      }
-
-      .timer-item {
-        text-align: center;
-        min-width: 64px;
-      }
-
-      .timer-number {
-        font-family: "Playfair Display", serif;
-        font-size: 2rem;
-        font-weight: 700;
-        color: #3e2c1b;
-        line-height: 1.2;
-        background: #fffaf2;
-        padding: 4px 8px;
-        border-radius: 16px;
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.02);
-        border: 1px solid rgba(212, 175, 55, 0.2);
-        min-width: 60px;
-      }
-
-      .timer-label {
-        font-size: 0.7rem;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        color: #b2957a;
-        margin-top: 4px;
-      }
-
-      /* ===== EVENTS SECTION ===== */
-      .events-grid {
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-        margin-bottom: 24px;
-      }
-
-      /* Event card: LEFT = content + buttons, RIGHT = image */
-      .event-card {
-        background: #fffaf2;
-        border-radius: 24px;
-        padding: 18px 20px;
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        gap: 16px;
-        border: 1px solid rgba(212, 175, 55, 0.25);
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
-        transition: all 0.35s ease;
-        position: relative;
-        overflow: hidden;
-      }
-
-      .event-card:hover {
-        border-color: #d4af37;
-        box-shadow: 0 12px 26px rgba(212, 175, 55, 0.15);
-        transform: translateY(-2px);
-      }
-
-      /* LEFT column: info + buttons */
-      .event-content {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-        min-width: 0;
-      }
-
-      .event-info h3 {
-        font-size: 1.2rem;
-        margin-bottom: 4px;
-        color: #3e2c1b;
-      }
-
-      .event-info p {
-        font-size: 0.9rem;
-        color: #7a5e44;
-        display: flex;
-        align-items: center;
-        gap: 6px;
-      }
-
-      .event-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        align-items: center;
-      }
-
-      /* RIGHT column: image (replaces emoji) */
-      .event-image {
-        flex-shrink: 0;
-        width: 100px;
-        height: 100px;
-        border-radius: 18px;
-        overflow: hidden;
-        background: linear-gradient(135deg, #fffaf2 0%, #fff2dd 100%);
-        border: 1px solid rgba(212, 175, 55, 0.35);
-        box-shadow:
-          0 6px 14px rgba(212, 175, 55, 0.18),
-          inset 0 0 0 3px rgba(255, 250, 242, 0.7);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        transition:
-          transform 0.35s ease,
-          box-shadow 0.35s ease;
-      }
-
-      .event-image img {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-        padding: 6px;
-        display: block;
-      }
-
-      .event-card:hover .event-image {
-        transform: scale(1.05);
-        box-shadow:
-          0 8px 18px rgba(212, 175, 55, 0.28),
-          inset 0 0 0 3px rgba(255, 250, 242, 0.8);
-      }
-
-      .event-link {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        background: #f0e6d8;
-        color: #3e2c1b;
-        text-decoration: none;
-        padding: 10px 16px;
-        border-radius: 40px;
-        font-size: 0.9rem;
-        font-weight: 500;
-        transition: all 0.3s ease;
-        border: 1px solid rgba(212, 175, 55, 0.3);
-        width: fit-content;
-      }
-
-      .event-link:hover {
-        background: #e7d8c4;
-        border-color: #d4af37;
-      }
-
-      .event-link svg {
-        width: 18px;
-        height: 18px;
-        fill: #3e2c1b;
-      }
-
-      /* REMINDER BUTTON */
-      .reminder-btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        background: #fff2dd;
-        color: #8b6b4b;
-        text-decoration: none;
-        padding: 10px 16px;
-        border-radius: 40px;
-        font-size: 0.9rem;
-        font-weight: 500;
-        transition: all 0.3s ease;
-        border: 1px solid rgba(212, 175, 55, 0.4);
-        width: fit-content;
-        cursor: pointer;
-        font-family: "Quicksand", sans-serif;
-      }
-
-      .reminder-btn:hover {
-        background: #ffe8c4;
-        border-color: #d4af37;
-        transform: translateY(-2px);
-      }
-
-      .reminder-btn svg {
-        width: 18px;
-        height: 18px;
-        fill: #8b6b4b;
-      }
-
-      .reminder-btn.reminded {
-        background: #e8f5e9;
-        border-color: #81c784;
-        color: #2e7d32;
-      }
-
-      .reminder-btn.reminded svg {
-        fill: #2e7d32;
-      }
-
-      /* PHOTO GALLERY */
-      .gallery-title {
-        font-family: "Playfair Display", serif;
-        font-size: 1.4rem;
-        text-align: center;
-        margin-bottom: 16px;
-        color: #3e2c1b;
-        letter-spacing: 1px;
-        font-weight: 500;
-      }
-
-      .gallery {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 10px;
-        margin-bottom: 28px;
-      }
-
-      .gallery-item {
-        aspect-ratio: 1 / 1;
-        border-radius: 18px;
-        overflow: hidden;
-        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.05);
-        border: 1px solid rgba(212, 175, 55, 0.25);
-        transition: transform 0.3s ease;
-      }
-
-      .gallery-item:hover {
-        transform: scale(1.02);
-      }
-
-      .gallery-item img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
-      }
-
-      /* RSVP BUTTON */
-      .rsvp-btn {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-        background: #25d366;
-        color: white;
-        text-decoration: none;
-        padding: 18px 24px;
-        border-radius: 40px;
-        font-weight: 600;
-        font-size: 1.1rem;
-        letter-spacing: 1px;
-        box-shadow: 0 12px 24px rgba(37, 211, 102, 0.25);
-        transition: all 0.3s ease;
-        border: none;
-        width: 100%;
-        cursor: pointer;
-        font-family: "Quicksand", sans-serif;
-        margin-bottom: 16px;
-      }
-
-      .rsvp-btn:hover {
-        background: #1ebe5b;
-        box-shadow: 0 16px 28px rgba(37, 211, 102, 0.35);
-        transform: translateY(-2px);
-      }
-
-      .rsvp-btn svg {
-        width: 24px;
-        height: 24px;
-        fill: white;
-      }
-
-      /* MUTE BUTTON */
-      .mute-btn {
-        position: fixed;
-        top: 20px;
-        right: 20px;
-        z-index: 2000;
-        background: rgba(255, 250, 240, 0.9);
-        backdrop-filter: blur(4px);
-        border: 1px solid rgba(212, 175, 55, 0.4);
-        border-radius: 50%;
-        width: 48px;
-        height: 48px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
-        transition: all 0.3s ease;
-        color: #3e2c1b;
-        font-size: 1.4rem;
-      }
-
-      .mute-btn:hover {
-        background: #fffaf2;
-        border-color: #d4af37;
-      }
-
-      /* RESPONSIVE */
+      .gallery-title { font-family: "Playfair Display", serif; font-size: 1.4rem; text-align: center; margin-bottom: 16px; }
+      .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 28px; }
+      .gallery-item { aspect-ratio: 1/1; border-radius: 18px; overflow: hidden; box-shadow: 0 6px 12px rgba(0,0,0,0.06); border: 1px solid rgba(212,175,55,0.3); }
+      .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .rsvp-btn { display: flex; align-items: center; justify-content: center; gap: 10px; background: linear-gradient(135deg,#25d366,#1ebe5b); color: white; text-decoration: none; padding: 18px 24px; border-radius: 40px; font-weight: 600; font-size: 1.1rem; box-shadow: 0 12px 24px rgba(37,211,102,0.3); border: none; width: 100%; cursor: pointer; font-family: "Quicksand", sans-serif; margin-bottom: 16px; }
+      .mute-btn { position: fixed; top: 20px; right: 20px; z-index: 2000; background: rgba(255,250,240,0.95); border: 1px solid rgba(212,175,55,0.4); border-radius: 50%; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 6px 16px rgba(0,0,0,0.08); font-size: 1.4rem; }
+      .music-note { text-align: center; font-size: 0.8rem; color: #b2957a; margin-top: 8px; font-style: italic; }
       @media (max-width: 480px) {
-        .couple-names .name {
-          font-size: 2rem;
-        }
-        .timer-number {
-          font-size: 1.6rem;
-          min-width: 52px;
-        }
-        .event-card {
-          padding: 14px 14px;
-          gap: 10px;
-        }
-        .event-image {
-          width: 76px;
-          height: 76px;
-          border-radius: 14px;
-        }
-        .event-image img {
-          padding: 4px;
-        }
-        .event-info h3 {
-          font-size: 1.05rem;
-        }
-        .event-info p {
-          font-size: 0.82rem;
-        }
-        .event-link,
-        .reminder-btn {
-          font-size: 0.82rem;
-          padding: 9px 13px;
-          gap: 6px;
-        }
-        .event-link svg,
-        .reminder-btn svg {
-          width: 15px;
-          height: 15px;
-        }
-        .event-actions {
-          flex-direction: column;
-          align-items: stretch;
-        }
-        .event-link,
-        .reminder-btn {
-          justify-content: center;
-        }
-        .gallery {
-          gap: 8px;
-        }
-        .shree-ganesh-top .ganesh-icon {
-          width: 56px;
-          height: 56px;
-        }
-        .shree-ganesh-top .mantra {
-          font-size: 0.8rem;
-        }
-        .envelope-ganesh {
-          width: 70px;
-          height: 70px;
-        }
-      }
-
-      /* MUSIC NOTE */
-      .music-note {
-        text-align: center;
-        font-size: 0.8rem;
-        color: #b2957a;
-        margin-top: 8px;
-        font-style: italic;
+        .couple-names .name { font-size: 2.6rem; }
+        .timer-number { font-size: 1.6rem; min-width: 52px; }
+        .event-card { padding: 14px; gap: 10px; }
+        .event-image { width: 76px; height: 76px; }
+        .event-actions { flex-direction: column; align-items: stretch; }
+        .event-link, .reminder-btn { justify-content: center; }
       }
     </style>
   </head>
   <body>
-    <!-- MUTE BUTTON -->
+    <!-- 🌸 FLOWER SHOWER LAYER -->
+    <div id="flower-container"></div>
+
     <button class="mute-btn" id="muteBtn" aria-label="Mute music">🔇</button>
 
-    <!-- ENVELOPE OVERLAY (Tap to Open) -->
     <div class="envelope-overlay" id="envelopeOverlay">
-      <div class="envelope">
-        <!-- Ganesh image inside envelope -->
-        <div class="envelope-ganesh">
-          <img src="ganesh.png" alt="Shree Ganesh" />
-        </div>
-      </div>
-      <div class="tap-text">Tap to Open</div>
+      <div class="envelope"><div class="envelope-ganesh"><img src="ganesh.png" alt="Shree Ganesh" /></div></div>
+      <div class="tap-text">Tap to Open 💌</div>
       <div class="tap-sub">The Wedding Invitation</div>
     </div>
 
-    <!-- MAIN INVITATION CONTENT -->
     <div class="invitation" id="invitation">
       <div class="invitation-content">
-        <!-- SHREE GANESH AT TOP OF CARD -->
         <div class="shree-ganesh-top">
-          <div class="ganesh-icon">
-            <img src="ganesh.png" alt="Shree Ganesh" />
-          </div>
-          <div class="mantra">
-            ॐ गं गणपतये नमः
-            <span>|| Shree Ganeshaya Namah ||</span>
-          </div>
+          <div class="ganesh-icon"><img src="ganesh.png" alt="Shree Ganesh" /></div>
+          <div class="mantra">ॐ गं गणपतये नमः<span>|| Shree Ganeshaya Namah ||</span></div>
         </div>
+        <div class="couple-names"><span class="name">Vishnu</span><span class="amp">&</span><span class="name">Simran</span></div>
+        <div class="wedding-date">✦ Save the Date ✦</div>
 
-        <!-- Couple Names -->
-        <div class="couple-names">
-          <span class="name">Vishnu</span>
-          <span class="amp">&</span>
-          <span class="name">Simran</span>
-        </div>
-        <div class="wedding-date">Save the Date</div>
-
-        <!-- Countdown Timer -->
         <div class="countdown-section">
           <div class="countdown-title">Celebration begins in</div>
           <div class="timer" id="timer">
-            <div class="timer-item">
-              <div class="timer-number" id="days">00</div>
-              <div class="timer-label">Days</div>
-            </div>
-            <div class="timer-item">
-              <div class="timer-number" id="hours">00</div>
-              <div class="timer-label">Hours</div>
-            </div>
-            <div class="timer-item">
-              <div class="timer-number" id="minutes">00</div>
-              <div class="timer-label">Minutes</div>
-            </div>
-            <div class="timer-item">
-              <div class="timer-number" id="seconds">00</div>
-              <div class="timer-label">Seconds</div>
-            </div>
+            <div class="timer-item"><div class="timer-number" id="days">00</div><div class="timer-label">Days</div></div>
+            <div class="timer-item"><div class="timer-number" id="hours">00</div><div class="timer-label">Hours</div></div>
+            <div class="timer-item"><div class="timer-number" id="minutes">00</div><div class="timer-label">Minutes</div></div>
+            <div class="timer-item"><div class="timer-number" id="seconds">00</div><div class="timer-label">Seconds</div></div>
           </div>
         </div>
 
-        <!-- Event Details: ONLY Tilak and Wedding -->
         <div class="events-grid">
-          <!-- Tilak Ceremony: 21 Apr 2027 — tilak.png image on RIGHT -->
           <div class="event-card">
             <div class="event-content">
-              <div class="event-info">
-                <h3>Tilak Ceremony</h3>
-                <p>🗓️ 21 April 2027</p>
-              </div>
+              <div class="event-info"><h3>Tilak Ceremony</h3><p>🗓️ 21 April 2027</p></div>
               <div class="event-actions">
-                <a
-                  href="https://maps.app.goo.gl/eQo9vhJSV7mAxAEt6"
-                  target="_blank"
-                  rel="noopener"
-                  class="event-link"
-                >
-                  <svg viewBox="0 0 24 24" width="18" height="18">
-                    <path
-                      d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"
-                    />
-                  </svg>
-                  Take me to Tilak location
-                </a>
-                <button
-                  class="reminder-btn"
-                  data-event="tilak"
-                  data-title="Tilak Ceremony - Vishnu & Simran"
-                  data-date="20270421T100000"
-                  data-end="20270421T140000"
-                  data-location="Tilak Location"
-                >
-                  <svg viewBox="0 0 24 24" width="18" height="18">
-                    <path
-                      d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2zm-7 5h5v5h-5v-5z"
-                    />
-                  </svg>
-                  Add Reminder
-                </button>
+                <a href="https://maps.app.goo.gl/eQo9vhJSV7mAxAEt6" target="_blank" rel="noopener" class="event-link">📍 Take me to Tilak location</a>
+                <button class="reminder-btn" data-event="tilak">🔔 Set Reminder</button>
               </div>
             </div>
-            <div class="event-image">
-              <img src="tilak.png" alt="Tilak Ceremony" loading="lazy" />
-            </div>
+            <div class="event-image"><img src="tilak.png" alt="Tilak" /></div>
           </div>
-
-          <!-- Wedding Ceremony: 25 Apr 2027 — varmala.png image on RIGHT -->
           <div class="event-card">
             <div class="event-content">
-              <div class="event-info">
-                <h3>Wedding Ceremony</h3>
-                <p>🗓️ 25 April 2027</p>
-              </div>
+              <div class="event-info"><h3>Wedding Ceremony</h3><p>🗓️ 22 April 2027</p></div>
               <div class="event-actions">
-                <a
-                  href="https://maps.app.goo.gl/JjyYCFjqS44tskcs7"
-                  target="_blank"
-                  rel="noopener"
-                  class="event-link"
-                >
-                  <svg viewBox="0 0 24 24" width="18" height="18">
-                    <path
-                      d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"
-                    />
-                  </svg>
-                  Take me to Barat location
-                </a>
-                <button
-                  class="reminder-btn"
-                  data-event="wedding"
-                  data-title="Wedding Ceremony - Vishnu & Simran"
-                  data-date="20270425T190000"
-                  data-end="20270425T230000"
-                  data-location="Barat Location"
-                >
-                  <svg viewBox="0 0 24 24" width="18" height="18">
-                    <path
-                      d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2zm-7 5h5v5h-5v-5z"
-                    />
-                  </svg>
-                  Add Reminder
-                </button>
+                <a href="https://maps.app.goo.gl/eQo9vhJSV7mAxAEt6" target="_blank" rel="noopener" class="event-link">📍 Take me to Wedding location</a>
+                <button class="reminder-btn" data-event="wedding">🔔 Set Reminder</button>
               </div>
             </div>
-            <div class="event-image">
-              <img src="varmala.png" alt="Wedding Ceremony" loading="lazy" />
-            </div>
+            <div class="event-image"><img src="wedding.png" alt="Wedding" /></div>
           </div>
         </div>
 
-        <!-- RSVP via WhatsApp -->
-        <a
-          href="https://wa.me/+918519063461?text=Hi!%20I%20would%20like%20to%20RSVP%20for%20Vishnu%20%26%20Simran's%20wedding."
-          class="rsvp-btn"
-          target="_blank"
-          rel="noopener"
-        >
-          <svg viewBox="0 0 24 24" width="24" height="24">
-            <path
-              d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
-            />
-          </svg>
-          Contact Us via WhatsApp
-        </a>
-        <div class="music-note">
-          🎵 background music playing · tap mute to silence
-        </div>
+
+        <a class="rsvp-btn" href="https://wa.me/+918519063461?text=Hi%2C%20I%20will%20attend%20Vishnu%20%26%20Simran%20wedding" target="_blank">💬 Contact us on WhatsApp</a>
+        <div class="music-note">With love & blessings from both families ✨</div>
       </div>
     </div>
 
-    <!-- BACKGROUND AUDIO (local music.mp3) -->
-    <audio id="bgMusic" loop preload="auto">
-      <source src="music.mp3" type="audio/mpeg" />
-      Your browser does not support the audio element.
-    </audio>
-
     <script>
-      (function () {
-        // DOM elements
-        const envelopeOverlay = document.getElementById("envelopeOverlay");
-        const invitation = document.getElementById("invitation");
-        const bgMusic = document.getElementById("bgMusic");
-        const muteBtn = document.getElementById("muteBtn");
+      // ===== COUNTDOWN =====
+      const weddingDate = new Date("2027-04-22T00:00:00").getTime();
+      function updateTimer(){
+        const now = new Date().getTime(); const diff = weddingDate - now;
+        if(diff < 0) return;
+        document.getElementById("days").textContent = String(Math.floor(diff/(1000*60*60*24))).padStart(2,"0");
+        document.getElementById("hours").textContent = String(Math.floor((diff%(1000*60*60*24))/(1000*60*60))).padStart(2,"0");
+        document.getElementById("minutes").textContent = String(Math.floor((diff%(1000*60*60))/(1000*60))).padStart(2,"0");
+        document.getElementById("seconds").textContent = String(Math.floor((diff%(1000*60))/1000)).padStart(2,"0");
+      }
+      setInterval(updateTimer,1000); updateTimer();
 
-        // Countdown elements
-        const daysEl = document.getElementById("days");
-        const hoursEl = document.getElementById("hours");
-        const minutesEl = document.getElementById("minutes");
-        const secondsEl = document.getElementById("seconds");
-
-        // Target date: Tilak Ceremony on 21 Apr 2027
-        const tilakDate = new Date("April 21, 2027 00:00:00").getTime();
-
-        // --- MUSIC & MUTE ---
-        let isMuted = false;
-
-        function playMusic() {
-          if (!isMuted) {
-            bgMusic.play().catch((e) => {
-              console.log(
-                "Autoplay blocked, will play on user interaction:",
-                e,
-              );
-            });
-          }
+      // ===== 🌸 FLOWER SHOWER =====
+      const container = document.getElementById("flower-container");
+      const flowers = ["🌸","🌹","🌺","🌷","💐","🌼","🪷","🌻"];
+      const petalColors = ["#ff6b9d","#ff8fab","#ffb3c1","#ff4d6d","#ffafcc","#ffc8dd","#f72585"];
+      function createFlower(){
+        const isPetal = Math.random() > 0.5;
+        const el = document.createElement("div");
+        if(isPetal){
+          el.className = "petal";
+          el.style.background = petalColors[Math.floor(Math.random()*petalColors.length)];
+          el.style.left = Math.random()*100 + "vw";
+          el.style.width = (12 + Math.random()*12) + "px";
+          el.style.height = (16 + Math.random()*14) + "px";
+        } else {
+          el.className = "flower";
+          el.textContent = flowers[Math.floor(Math.random()*flowers.length)];
+          el.style.left = Math.random()*100 + "vw";
+          el.style.fontSize = (16 + Math.random()*18) + "px";
         }
+        const duration = 4 + Math.random()*4;
+        el.style.animationDuration = duration + "s";
+        el.style.animationDelay = (Math.random()*1) + "s";
+        container.appendChild(el);
+        setTimeout(()=> el.remove(), (duration+1)*1000);
+      }
+      // Start shower immediately + keep it going softly
+      let showerInterval;
+      function startShower(intensity){
+        clearInterval(showerInterval);
+        showerInterval = setInterval(createFlower, intensity);
+      }
+      startShower(280); // normal shower
+      // Burst on open
+      document.getElementById("envelopeOverlay").addEventListener("click", function(){
+        this.classList.add("hidden");
+        document.getElementById("invitation").classList.add("opened");
+        // BIG BURST - 80 flowers at once
+        for(let i=0;i<80;i++){ setTimeout(createFlower, i*30); }
+        startShower(350);
+      });
+      // Extra burst every 8 sec for celebration feel
+      setInterval(()=>{ for(let i=0;i<12;i++) setTimeout(createFlower, i*80); }, 8000);
 
-        function toggleMute() {
-          if (bgMusic.paused) {
-            isMuted = false;
-            bgMusic.play().catch((e) => console.warn("Play failed:", e));
-            muteBtn.textContent = "🔊";
-          } else {
-            bgMusic.pause();
-            isMuted = true;
-            muteBtn.textContent = "🔇";
-          }
-        }
-
-        // Set initial mute button state
-        muteBtn.textContent = "🔊";
-
-        muteBtn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          toggleMute();
+      // Reminder button demo
+      document.querySelectorAll(".reminder-btn").forEach(btn=>{
+        btn.addEventListener("click", ()=>{
+          btn.textContent = "✅ Reminder Set!";
+          btn.style.background = "#e8f5e9"; btn.style.color = "#2e7d32";
         });
-
-        // --- ENVELOPE OPEN ANIMATION ---
-        envelopeOverlay.addEventListener("click", () => {
-          envelopeOverlay.classList.add("hidden");
-          invitation.classList.add("opened");
-
-          if (!isMuted) {
-            bgMusic.play().catch((e) => {
-              console.warn("Music play failed:", e);
-            });
-          }
-          muteBtn.textContent = isMuted ? "🔇" : "🔊";
-        });
-
-        // --- COUNTDOWN TIMER (to Tilak Ceremony: 21 Apr 2027) ---
-        function updateCountdown() {
-          const now = new Date().getTime();
-          const distance = tilakDate - now;
-
-          if (distance < 0) {
-            daysEl.textContent = "00";
-            hoursEl.textContent = "00";
-            minutesEl.textContent = "00";
-            secondsEl.textContent = "00";
-            return;
-          }
-
-          const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-          const hours = Math.floor(
-            (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
-          );
-          const minutes = Math.floor(
-            (distance % (1000 * 60 * 60)) / (1000 * 60),
-          );
-          const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-          daysEl.textContent = days.toString().padStart(2, "0");
-          hoursEl.textContent = hours.toString().padStart(2, "0");
-          minutesEl.textContent = minutes.toString().padStart(2, "0");
-          secondsEl.textContent = seconds.toString().padStart(2, "0");
-        }
-
-        updateCountdown();
-        setInterval(updateCountdown, 1000);
-
-        // --- ADD TO CALENDAR (ICS file) ---
-        function generateICSFile(
-          title,
-          startDate,
-          endDate,
-          location,
-          description,
-        ) {
-          const now = new Date();
-          const dtstamp =
-            now.getFullYear() +
-            String(now.getMonth() + 1).padStart(2, "0") +
-            String(now.getDate()).padStart(2, "0") +
-            "T" +
-            String(now.getHours()).padStart(2, "0") +
-            String(now.getMinutes()).padStart(2, "0") +
-            String(now.getSeconds()).padStart(2, "0");
-
-          const icsContent = [
-            "BEGIN:VCALENDAR",
-            "VERSION:2.0",
-            "PRODID:-//Wedding Invitation//EN",
-            "CALSCALE:GREGORIAN",
-            "METHOD:PUBLISH",
-            "BEGIN:VEVENT",
-            "UID:" + Date.now() + "@wedding.invitation",
-            "DTSTAMP:" + dtstamp,
-            "DTSTART:" + startDate,
-            "DTEND:" + endDate,
-            "SUMMARY:" + title,
-            "LOCATION:" + location,
-            "DESCRIPTION:" +
-              (description || "Wedding celebration of Vishnu & Simran"),
-            "BEGIN:VALARM",
-            "TRIGGER:-PT1H",
-            "ACTION:DISPLAY",
-            "DESCRIPTION:" + title + " is in 1 hour!",
-            "END:VALARM",
-            "BEGIN:VALARM",
-            "TRIGGER:-PT30M",
-            "ACTION:DISPLAY",
-            "DESCRIPTION:" + title + " is in 30 minutes!",
-            "END:VALARM",
-            "END:VEVENT",
-            "END:VCALENDAR",
-          ].join("\r\n");
-
-          const blob = new Blob([icsContent], {
-            type: "text/calendar;charset=utf-8",
-          });
-          const url = URL.createObjectURL(blob);
-
-          const link = document.createElement("a");
-          link.href = url;
-          link.download =
-            title.replace(/[^a-z0-9]/gi, "_").toLowerCase() + ".ics";
-          document.body.appendChild(link);
-          link.click();
-          document.body.removeChild(link);
-
-          setTimeout(() => URL.revokeObjectURL(url), 1000);
-        }
-
-        // Attach event listeners to all reminder buttons
-        const reminderButtons = document.querySelectorAll(".reminder-btn");
-        reminderButtons.forEach((btn) => {
-          btn.addEventListener("click", function (e) {
-            e.preventDefault();
-            e.stopPropagation();
-
-            const title = this.getAttribute("data-title");
-            const startDate = this.getAttribute("data-date");
-            const endDate = this.getAttribute("data-end");
-            const location = this.getAttribute("data-location");
-
-            generateICSFile(
-              title,
-              startDate,
-              endDate,
-              location,
-              "You are invited to " + title + " of Vishnu & Simran.",
-            );
-
-            this.classList.add("reminded");
-            const originalHTML = this.innerHTML;
-            this.innerHTML = `
-            <svg viewBox="0 0 24 24" width="18" height="18">
-              <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-            </svg>
-            Reminder Added!
-          `;
-
-            setTimeout(() => {
-              this.classList.remove("reminded");
-              this.innerHTML = originalHTML;
-            }, 3000);
-
-            console.log("Reminder added for:", title);
-          });
-        });
-
-        // Mobile touch feedback for envelope
-        envelopeOverlay.addEventListener(
-          "touchstart",
-          () => {
-            envelopeOverlay.style.transform = "scale(0.99)";
-            setTimeout(() => {
-              envelopeOverlay.style.transform = "scale(1)";
-            }, 150);
-          },
-          { passive: true },
-        );
-
-        console.log("Wedding invitation ready. Tap the envelope to open.");
-      })();
+      });
     </script>
   </body>
 </html>
