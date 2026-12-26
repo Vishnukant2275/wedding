@@ -39,49 +39,52 @@
     <link rel="stylesheet" href="styles.css" />
 
     <style>
-      /* MINI COUNTDOWN - inside event cards */
-      .mini-countdown {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 6px;
-        background: linear-gradient(
-          145deg,
-          rgba(255, 246, 222, 0.98),
-          rgba(250, 238, 224, 0.75)
-        );
-        border: 1px solid rgba(212, 175, 55, 0.32);
-        border-radius: 16px;
-        padding: 8px;
-        box-shadow:
-          inset 0 1px 0 #fff,
-          0 8px 16px -12px rgba(150, 110, 40, 0.4);
+      /* ===== FIXED SCROLL HINT - show on scroll up, hide on scroll down ===== */
+      .scroll-hint {
+        opacity: 0;
+        visibility: hidden;
+        transform: translateX(-50%) translateY(14px);
+        transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s;
+        pointer-events: none;
       }
-      .mini-item {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        background: linear-gradient(180deg, #fffefb, #fff3d9);
-        border: 1px solid rgba(212, 175, 55, 0.28);
-        border-radius: 12px;
-        padding: 6px 2px;
+      body.card-opened .scroll-hint {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(-50%) translateY(0);
+        pointer-events: auto;
       }
-      .mini-item span {
-        font-family: "Playfair Display", serif;
-        font-weight: 700;
-        font-size: clamp(1rem, 4.5vw, 1.3rem);
-        line-height: 1.1;
-        color: #3e2c1b;
-        font-variant-numeric: tabular-nums;
+      body.card-opened .scroll-hint.hide {
+        opacity: 0 !important;
+        visibility: hidden !important;
+        transform: translateX(-50%) translateY(14px) !important;
+        pointer-events: none !important;
       }
-      .mini-item small {
-        font-size: 0.58rem;
-        letter-spacing: 0.7px;
-        text-transform: uppercase;
-        color: #b2957a;
-        font-weight: 600;
-        margin-top: 2px;
-      }
+    /* ===== FIX: Location icon inside scroll hint ===== */
+.scroll-hint img,
+.scroll-hint .map-icon {
+  display: inline-block !important;
+  width: 18px !important;
+  height: 18px !important;
+  max-width: 18px !important;
+  flex-shrink: 0;
+  vertical-align: middle;
+  object-fit: contain;
+}
+
+.scroll-hint span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+/* Event cards ke map icon ke liye bhi same fix */
+.event-link .map-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
     </style>
   </head>
 
@@ -130,7 +133,6 @@
     <!-- 🎊 INVITATION CARD -->
     <main class="invitation" id="invitation">
       <div class="invitation-content">
-        <!-- Ganesh header -->
         <div class="shree-ganesh-top">
           <div class="ganesh-icon">
             <img src="ganesh.png" alt="Shree Ganesh" />
@@ -141,7 +143,6 @@
           </div>
         </div>
 
-        <!-- Couple names -->
         <div class="couple-names">
           <span class="name">Vishnu</span>
           <span class="amp">&amp;</span>
@@ -161,43 +162,18 @@
               </div>
 
               <div class="mini-countdown" id="tilakTimer">
-                <div class="mini-item">
-                  <span id="tilakDays">00</span><small>Days</small>
-                </div>
-                <div class="mini-item">
-                  <span id="tilakHours">00</span><small>Hrs</small>
-                </div>
-                <div class="mini-item">
-                  <span id="tilakMinutes">00</span><small>Min</small>
-                </div>
-                <div class="mini-item">
-                  <span id="tilakSeconds">00</span><small>Sec</small>
-                </div>
+                <div class="mini-item"><span id="tilakDays">00</span><small>Days</small></div>
+                <div class="mini-item"><span id="tilakHours">00</span><small>Hrs</small></div>
+                <div class="mini-item"><span id="tilakMinutes">00</span><small>Min</small></div>
+                <div class="mini-item"><span id="tilakSeconds">00</span><small>Sec</small></div>
               </div>
 
               <div class="event-actions">
-                <a
-                  href="https://maps.app.goo.gl/eQo9vhJSV7mAxAEt6"
-                  target="_blank"
-                  rel="noopener"
-                  class="event-link"
-                >
-                  <img
-                    class="map-icon"
-                    src="https://www.gstatic.com/images/branding/product/1x/maps_32dp.png"
-                    alt="Google Maps"
-                    width="18"
-                    height="18"
-                    loading="lazy"
-                  />
+                <a href="https://maps.app.goo.gl/eQo9vhJSV7mAxAEt6" target="_blank" rel="noopener" class="event-link">
+                  <img class="map-icon" src="https://www.gstatic.com/images/branding/product/1x/maps_32dp.png" alt="Google Maps" width="18" height="18" loading="lazy" />
                   Take me to Tilak location
                 </a>
-                <a
-                  class="reminder-btn"
-                  href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Tilak+Ceremony+-+Vishnu+%26+Simran&dates=20270421T193000/20270421T220000&details=Join+us+for+the+Tilak+ceremony&location=https%3A%2F%2Fmaps.app.goo.gl%2FeQo9vhJSV7mAxAEt6"
-                  target="_blank"
-                  rel="noopener"
-                >
+                <a class="reminder-btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Tilak+Ceremony+-+Vishnu+%26+Simran&dates=20270421T193000/20270421T220000&details=Join+us+for+the+Tilak+ceremony&location=https%3A%2F%2Fmaps.app.goo.gl%2FeQo9vhJSV7mAxAEt6" target="_blank" rel="noopener">
                   📅 Add to Calendar
                 </a>
               </div>
@@ -213,43 +189,18 @@
               </div>
 
               <div class="mini-countdown" id="weddingTimer">
-                <div class="mini-item">
-                  <span id="weddingDays">00</span><small>Days</small>
-                </div>
-                <div class="mini-item">
-                  <span id="weddingHours">00</span><small>Hrs</small>
-                </div>
-                <div class="mini-item">
-                  <span id="weddingMinutes">00</span><small>Min</small>
-                </div>
-                <div class="mini-item">
-                  <span id="weddingSeconds">00</span><small>Sec</small>
-                </div>
+                <div class="mini-item"><span id="weddingDays">00</span><small>Days</small></div>
+                <div class="mini-item"><span id="weddingHours">00</span><small>Hrs</small></div>
+                <div class="mini-item"><span id="weddingMinutes">00</span><small>Min</small></div>
+                <div class="mini-item"><span id="weddingSeconds">00</span><small>Sec</small></div>
               </div>
 
               <div class="event-actions">
-                <a
-                  href="https://maps.app.goo.gl/U9NG9bi3AsoErPx1A"
-                  target="_blank"
-                  rel="noopener"
-                  class="event-link"
-                >
-                  <img
-                    class="map-icon"
-                    src="https://www.gstatic.com/images/branding/product/1x/maps_32dp.png"
-                    alt="Google Maps"
-                    width="18"
-                    height="18"
-                    loading="lazy"
-                  />
+                <a href="https://maps.app.goo.gl/U9NG9bi3AsoErPx1A" target="_blank" rel="noopener" class="event-link">
+                  <img class="map-icon" src="https://www.gstatic.com/images/branding/product/1x/maps_32dp.png" alt="Google Maps" width="18" height="18" loading="lazy" />
                   Take me to Wedding location
                 </a>
-                <a
-                  class="reminder-btn"
-                  href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding+Ceremony+-+Vishnu+%26+Simran&dates=20270425T193000/20270425T220000&details=Join+us+for+the+Wedding+ceremony&location=https%3A%2F%2Fmaps.app.goo.gl%2FU9NG9bi3AsoErPx1A"
-                  target="_blank"
-                  rel="noopener"
-                >
+                <a class="reminder-btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding+Ceremony+-+Vishnu+%26+Simran&dates=20270425T193000/20270425T220000&details=Join+us+for+the+Wedding+ceremony&location=https%3A%2F%2Fmaps.app.goo.gl%2FU9NG9bi3AsoErPx1A" target="_blank" rel="noopener">
                   📅 Add to Calendar
                 </a>
               </div>
@@ -257,21 +208,20 @@
           </article>
         </section>
 
-        <!-- RSVP -->
-        <a
-          class="rsvp-btn"
-          href="https://wa.me/+918519063461?text=Hi%2C%20I%20will%20attend%20Vishnu%20%26%20Simran%20wedding"
-          target="_blank"
-          rel="noopener"
-        >
+        <a class="rsvp-btn" href="https://wa.me/+918519063461?text=Hi%2C%20I%20will%20attend%20Vishnu%20%26%20Simran%20wedding" target="_blank" rel="noopener">
           💬 Contact us on WhatsApp
         </a>
 
-        <div class="music-note">
-          With love &amp; blessings from both families ✨
-        </div>
+        <div class="music-note">With love &amp; blessings from both families ✨</div>
       </div>
     </main>
+
+    <!-- 👇 SCROLL DOWN HINT - shows only after card opens -->
+    <div class="scroll-hint" id="scrollHint" aria-hidden="true">
+      <span class="arrow">↓</span>
+      <span>Scroll down for <img class="map-icon" src="https://www.gstatic.com/images/branding/product/1x/maps_32dp.png" alt="Google Maps" width="18" height="18" loading="lazy" />Location &amp; Event details</span>
+      <span class="arrow">↓</span>
+    </div>
 
     <script>
       /* ===== COUNTDOWN - TILAK & WEDDING 7:30 PM ===== */
@@ -281,28 +231,15 @@
       function setCountdown(target, prefix) {
         let diff = target - Date.now();
         if (diff < 0) diff = 0;
-
         const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-        const hours = Math.floor(
-          (diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
-        );
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
         const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
         const seconds = Math.floor((diff % (1000 * 60)) / 1000);
-
-        document.getElementById(prefix + "Days").textContent = String(
-          days,
-        ).padStart(2, "0");
-        document.getElementById(prefix + "Hours").textContent = String(
-          hours,
-        ).padStart(2, "0");
-        document.getElementById(prefix + "Minutes").textContent = String(
-          minutes,
-        ).padStart(2, "0");
-        document.getElementById(prefix + "Seconds").textContent = String(
-          seconds,
-        ).padStart(2, "0");
+        document.getElementById(prefix + "Days").textContent = String(days).padStart(2, "0");
+        document.getElementById(prefix + "Hours").textContent = String(hours).padStart(2, "0");
+        document.getElementById(prefix + "Minutes").textContent = String(minutes).padStart(2, "0");
+        document.getElementById(prefix + "Seconds").textContent = String(seconds).padStart(2, "0");
       }
-
       function updateTimer() {
         setCountdown(tilakDate, "tilak");
         setCountdown(weddingDate, "wedding");
@@ -314,51 +251,27 @@
       const bgMusic = document.getElementById("bgMusic");
       const muteBtn = document.getElementById("muteBtn");
       let isMuted = true;
-
       muteBtn.addEventListener("click", function (e) {
         e.stopPropagation();
         if (isMuted) {
-          bgMusic
-            .play()
-            .then(() => {
-              muteBtn.textContent = "🔊";
-              isMuted = false;
-            })
-            .catch(() => {});
+          bgMusic.play().then(() => { muteBtn.textContent = "🔊"; isMuted = false; }).catch(() => {});
         } else {
-          bgMusic.pause();
-          muteBtn.textContent = "🔇";
-          isMuted = true;
+          bgMusic.pause(); muteBtn.textContent = "🔇"; isMuted = true;
         }
       });
 
       /* ===== 🌸 FLOWER SHOWER ===== */
       const container = document.getElementById("flower-container");
       const flowers = ["🌸", "🌹", "🌺", "🌷", "💐", "🌼", "🪷", "🌻"];
-      const petalColors = [
-        "#ff6b9d",
-        "#ff8fab",
-        "#ffb3c1",
-        "#ff4d6d",
-        "#ffafcc",
-        "#ffc8dd",
-        "#f72585",
-      ];
-
-      const reduceMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)",
-      ).matches;
-
+      const petalColors = ["#ff6b9d","#ff8fab","#ffb3c1","#ff4d6d","#ffafcc","#ffc8dd","#f72585"];
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       function createFlower() {
         if (reduceMotion) return;
-
         const isPetal = Math.random() > 0.5;
         const el = document.createElement("div");
-
         if (isPetal) {
           el.className = "petal";
-          el.style.background =
-            petalColors[Math.floor(Math.random() * petalColors.length)];
+          el.style.background = petalColors[Math.floor(Math.random() * petalColors.length)];
           el.style.left = Math.random() * 100 + "vw";
           el.style.width = 12 + Math.random() * 12 + "px";
           el.style.height = 16 + Math.random() * 14 + "px";
@@ -368,70 +281,70 @@
           el.style.left = Math.random() * 100 + "vw";
           el.style.fontSize = 16 + Math.random() * 18 + "px";
         }
-
         const duration = 4 + Math.random() * 4;
         el.style.animationDuration = duration + "s";
         el.style.animationDelay = Math.random() * 1 + "s";
-
         container.appendChild(el);
         setTimeout(() => el.remove(), (duration + 1.5) * 1000);
       }
-
       let showerInterval;
       function startShower(intensity) {
         clearInterval(showerInterval);
         if (reduceMotion) return;
         showerInterval = setInterval(createFlower, intensity);
       }
-
       startShower(280);
 
       /* ===== OPEN ENVELOPE ===== */
       const envelopeOverlay = document.getElementById("envelopeOverlay");
       const invitation = document.getElementById("invitation");
-
       function openInvitation() {
         if (envelopeOverlay.classList.contains("hidden")) return;
-
         envelopeOverlay.classList.add("hidden");
         invitation.classList.add("opened");
-
-        bgMusic
-          .play()
-          .then(() => {
-            muteBtn.textContent = "🔊";
-            isMuted = false;
-          })
-          .catch(() => {});
-
-        for (let i = 0; i < 80; i++) {
-          setTimeout(createFlower, i * 30);
-        }
+        document.body.classList.add("card-opened");
+        bgMusic.play().then(() => { muteBtn.textContent = "🔊"; isMuted = false; }).catch(() => {});
+        for (let i = 0; i < 80; i++) { setTimeout(createFlower, i * 30); }
         startShower(350);
       }
-
       envelopeOverlay.addEventListener("click", openInvitation);
       envelopeOverlay.addEventListener("keydown", function (e) {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          openInvitation();
-        }
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openInvitation(); }
       });
-
       setInterval(() => {
         if (reduceMotion) return;
         for (let i = 0; i < 12; i++) setTimeout(createFlower, i * 80);
       }, 8000);
-
       /* ===== REMINDER LINKS (calendar) ===== */
       document.querySelectorAll(".reminder-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           const originalText = btn.textContent;
           btn.textContent = "✅ Opening Calendar...";
-          setTimeout(() => {
-            btn.textContent = originalText;
-          }, 1500);
+          setTimeout(() => { btn.textContent = originalText; }, 1500);
         });
+      });
+
+      /* ===== SCROLL HINT - FIXED: hide on scroll down, show on scroll up ===== */
+      const scrollHint = document.getElementById("scrollHint");
+      let lastScrollY = window.scrollY;
+
+      window.addEventListener("scroll", () => {
+        if (!document.body.classList.contains("card-opened")) return;
+        const currentY = window.scrollY;
+
+        if (currentY > lastScrollY && currentY > 40) {
+          // Scrolling DOWN -> hide
+          scrollHint.classList.add("hide");
+        } else if (currentY < lastScrollY) {
+          // Scrolling UP -> show again
+          scrollHint.classList.remove("hide");
+        }
+
+        lastScrollY = currentY;
+      }, { passive: true });
+
+      scrollHint.addEventListener("click", () => {
+        window.scrollBy({ top: window.innerHeight * 0.6, behavior: "smooth" });
       });
     </script>
   </body>
