@@ -37,55 +37,6 @@
     />
 
     <link rel="stylesheet" href="styles.css" />
-
-    <style>
-      /* ===== FIXED SCROLL HINT - show on scroll up, hide on scroll down ===== */
-      .scroll-hint {
-        opacity: 0;
-        visibility: hidden;
-        transform: translateX(-50%) translateY(14px);
-        transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s;
-        pointer-events: none;
-      }
-      body.card-opened .scroll-hint {
-        opacity: 1;
-        visibility: visible;
-        transform: translateX(-50%) translateY(0);
-        pointer-events: auto;
-      }
-      body.card-opened .scroll-hint.hide {
-        opacity: 0 !important;
-        visibility: hidden !important;
-        transform: translateX(-50%) translateY(14px) !important;
-        pointer-events: none !important;
-      }
-    /* ===== FIX: Location icon inside scroll hint ===== */
-.scroll-hint img,
-.scroll-hint .map-icon {
-  display: inline-block !important;
-  width: 18px !important;
-  height: 18px !important;
-  max-width: 18px !important;
-  flex-shrink: 0;
-  vertical-align: middle;
-  object-fit: contain;
-}
-
-.scroll-hint span {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  white-space: nowrap;
-}
-
-/* Event cards ke map icon ke liye bhi same fix */
-.event-link .map-icon {
-  width: 18px;
-  height: 18px;
-  flex-shrink: 0;
-  object-fit: contain;
-}
-    </style>
   </head>
 
   <body>
@@ -174,7 +125,7 @@
                   Take me to Tilak location
                 </a>
                 <a class="reminder-btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Tilak+Ceremony+-+Vishnu+%26+Simran&dates=20270421T193000/20270421T220000&details=Join+us+for+the+Tilak+ceremony&location=https%3A%2F%2Fmaps.app.goo.gl%2FeQo9vhJSV7mAxAEt6" target="_blank" rel="noopener">
-                  📅 Add to Calendar
+                  📅 Add Your Reminder
                 </a>
               </div>
             </div>
@@ -201,7 +152,7 @@
                   Take me to Wedding location
                 </a>
                 <a class="reminder-btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding+Ceremony+-+Vishnu+%26+Simran&dates=20270425T193000/20270425T220000&details=Join+us+for+the+Wedding+ceremony&location=https%3A%2F%2Fmaps.app.goo.gl%2FU9NG9bi3AsoErPx1A" target="_blank" rel="noopener">
-                  📅 Add to Calendar
+                  📅 Add Your Reminder
                 </a>
               </div>
             </div>
@@ -216,11 +167,13 @@
       </div>
     </main>
 
-    <!-- 👇 SCROLL DOWN HINT - shows only after card opens -->
+    <!-- 👇 SCROLL DOWN HINT -->
     <div class="scroll-hint" id="scrollHint" aria-hidden="true">
-      <span class="arrow">↓</span>
-      <span>Scroll down for <img class="map-icon" src="https://www.gstatic.com/images/branding/product/1x/maps_32dp.png" alt="Google Maps" width="18" height="18" loading="lazy" />Location &amp; Event details</span>
-      <span class="arrow">↓</span>
+      <span class="scroll-chevrons"><span>⌄</span><span>⌄</span></span>
+      <span class="scroll-hint-text">Scroll down for</span>
+      <img class="map-icon" src="https://www.gstatic.com/images/branding/product/1x/maps_32dp.png" alt="" width="18" height="18" loading="lazy" />
+      <span class="scroll-hint-text">Location &amp; Event details</span>
+      <span class="scroll-chevrons"><span>⌄</span><span>⌄</span></span>
     </div>
 
     <script>
@@ -315,6 +268,7 @@
         if (reduceMotion) return;
         for (let i = 0; i < 12; i++) setTimeout(createFlower, i * 80);
       }, 8000);
+
       /* ===== REMINDER LINKS (calendar) ===== */
       document.querySelectorAll(".reminder-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -324,25 +278,19 @@
         });
       });
 
-      /* ===== SCROLL HINT - FIXED: hide on scroll down, show on scroll up ===== */
+      /* ===== SCROLL HINT - hide on scroll down, show on scroll up ===== */
       const scrollHint = document.getElementById("scrollHint");
       let lastScrollY = window.scrollY;
-
       window.addEventListener("scroll", () => {
         if (!document.body.classList.contains("card-opened")) return;
         const currentY = window.scrollY;
-
         if (currentY > lastScrollY && currentY > 40) {
-          // Scrolling DOWN -> hide
           scrollHint.classList.add("hide");
         } else if (currentY < lastScrollY) {
-          // Scrolling UP -> show again
           scrollHint.classList.remove("hide");
         }
-
         lastScrollY = currentY;
       }, { passive: true });
-
       scrollHint.addEventListener("click", () => {
         window.scrollBy({ top: window.innerHeight * 0.6, behavior: "smooth" });
       });
