@@ -41,7 +41,7 @@
 
   <body>
     <!-- 🎵 MUSIC -->
-    <audio id="bgMusic" src="music.mp3" loop preload="auto"></audio>
+    <audio id="bgMusic" src="music.mp3" loop preload="auto" playsinline></audio>
 
     <!-- 🌸 FLOWER SHOWER LAYER -->
     <div id="flower-container" aria-hidden="true"></div>
@@ -200,17 +200,44 @@
       setInterval(updateTimer, 1000);
       updateTimer();
 
-      /* ===== 🎵 MUSIC ===== */
+      /* ===== 🎵 MUSIC - Tap to Open pe hi start hoga ===== */
       const bgMusic = document.getElementById("bgMusic");
       const muteBtn = document.getElementById("muteBtn");
       let isMuted = true;
+
+      bgMusic.volume = 1;
+      bgMusic.muted = false;
+
+      function playMusic() {
+        const promise = bgMusic.play();
+        if (promise) {
+          promise.then(() => {
+            muteBtn.textContent = "🔊";
+            isMuted = false;
+          }).catch(() => {
+            isMuted = true;
+            muteBtn.textContent = "🔇";
+          });
+        }
+      }
+
       muteBtn.addEventListener("click", function (e) {
         e.stopPropagation();
         if (isMuted) {
-          bgMusic.play().then(() => { muteBtn.textContent = "🔊"; isMuted = false; }).catch(() => {});
+          playMusic();
         } else {
-          bgMusic.pause(); muteBtn.textContent = "🔇"; isMuted = true;
+          bgMusic.pause();
+          muteBtn.textContent = "🔇";
+          isMuted = true;
         }
+      });
+
+      /* Ek baar kahi bhi tap ho, to music on karne ka ek aur chance */
+      document.addEventListener("pointerdown", function firstTap() {
+        if (isMuted && document.body.classList.contains("card-opened")) {
+          playMusic();
+        }
+        document.removeEventListener("pointerdown", firstTap);
       });
 
       /* ===== 🌸 FLOWER SHOWER ===== */
@@ -248,15 +275,18 @@
       }
       startShower(280);
 
-      /* ===== OPEN ENVELOPE ===== */
+      /* ===== OPEN ENVELOPE - Music sabse pehle, tap ke andar hi ===== */
       const envelopeOverlay = document.getElementById("envelopeOverlay");
       const invitation = document.getElementById("invitation");
       function openInvitation() {
         if (envelopeOverlay.classList.contains("hidden")) return;
+
+        /* 👇 SABSE PEHLE MUSIC - bina delay ke */
+        playMusic();
+
         envelopeOverlay.classList.add("hidden");
         invitation.classList.add("opened");
         document.body.classList.add("card-opened");
-        bgMusic.play().then(() => { muteBtn.textContent = "🔊"; isMuted = false; }).catch(() => {});
         for (let i = 0; i < 80; i++) { setTimeout(createFlower, i * 30); }
         startShower(350);
       }
@@ -266,7 +296,9 @@
       });
       setInterval(() => {
         if (reduceMotion) return;
-        for (let i = 0; i < 12; i++) setTimeout(createFlower, i * 80);
+        if (document.body.classList.contains("card-opened")) {
+          for (let i = 0; i < 12; i++) setTimeout(createFlower, i * 80);
+        }
       }, 8000);
 
       /* ===== REMINDER LINKS (calendar) ===== */
